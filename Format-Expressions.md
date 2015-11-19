@@ -2,43 +2,42 @@ This page was originally hosted on the Filebot site. It is licensed under the Cr
 
 ### Examples
 
-`{n} - {s00e00} - {t}`
+`{n} - {s00e00} - {t}`  
 Dark Angel - S03E01 - Labyrinth
 
-`V:/TV Shows/{n}/Season {s}/{sxe} - {t}`
+`V:/TV Shows/{n}/Season {s}/{sxe} - {t}`  
 V:\TV Shows\Dark Angel\Season 3\3x01 - Labyrinth
 
-`{n.space('.').lower()}.{s}{e.pad(2)}`
+`{n.space('.').lower()}.{s}{e.pad(2)}`  
 dark.angel.301
 
-`{n} ({y}){" CD$pi"}`
+`{n} ({y}){" CD$pi"}`  
 The Man from Earth (2007) CD1
 
-`{n} [{y}] {vf} {af}`
+`{n} [{y}] {vf} {af}`  
 The Man from Earth [2007] 720p 6ch
 
 ### Advanced Examples
 
-`{n.upperInitial().space('.')}.{y}.{source}.{vc}{'-'+group}`
+`{n.upperInitial().space('.')}.{y}.{source}.{vc}{'-'+group}`  
 The.Man.From.Earth.2007.DVDRip.XviD-ALLiANCE
 
-`{n} ({y}) by {director} [{genres[0]}, {certification}, {rating}]`
+`{n} ({y}) by {director} [{genres[0]}, {certification}, {rating}]`  
 The Terminator (1984) by James Cameron [Action, PG-13, 8.5]
 
-`{n.space('_')}_-_{e.pad(2)}_[{resolution}_{vc}_{ac}][{crc32}]`
+`{n.space('_')}_-_{e.pad(2)}_[{resolution}_{vc}_{ac}][{crc32}]`  
 Juuni_Kokuki_-_01_[1280x720_XviD_MP3][3E16AF40]
 
-`{n.space('.')}.{'s'+s.pad(2)}e{e.pad(2)}.{t.space('.')}.{vf}.{vc}.{ac}`
+`{n.space('.')}.{'s'+s.pad(2)}e{e.pad(2)}.{t.space('.')}.{vf}.{vc}.{ac}`  
 Firefly.s01e01.Serenity.720p.x264.ac3
 
-`{n} [{airdate.format('yyyy.MM.dd')}] {t}`
+`{n} [{airdate.format('yyyy.MM.dd')}] {t}`  
 The Daily Show [2010.01.05] George Lucas
 
-`E:/Complete/{n} ({y}){'/Season '+s}/{s+'x'}{e.pad(2)} - {t}`
+`E:/Complete/{n} ({y}){'/Season '+s}/{s+'x'}{e.pad(2)} - {t}`  
 Rename and move files. The directory structure is completely up to you.
 
-`{n.replaceTrailingBrackets()} - {s+'x'}{e.pad(2)} - {t.replaceAll(/[!?.]+$/).replaceAll(/[`´‘’ʻ]/, "'")`
-`.lowerTrail().replacePart(', Part ')}`
+`{n.replaceTrailingBrackets()} - {s+'x'}{e.pad(2)} - {t.replaceAll(/[!?.]+$/).replaceAll(/[`´‘’ʻ]/, "'").lowerTrail().replacePart(', Part ')}`  
 Filebot author's personal favorite. Pretty much 1x01, normalizing accents, and lots of other cleanup operations.
 
 ### Binding Reference
@@ -70,8 +69,8 @@ Filebot author's personal favorite. Pretty much 1x01, normalizing accents, and l
 | crc32 | crc32 checksum | 3E16AF40 |
 | fn |	original filename | Serenity |
 | ext |	file extension | mkv |
-| episode | episode object | <default episode name> |
-| movie | movie object | <default movie name> |
+| episode | episode object | _default episode name_ |
+| movie | movie object | _default movie name_ |
 | pi |	movie part index | 1 |
 | pn |	number of movie parts |	2 |
 | lang | detect subtitle language | eng |
@@ -92,44 +91,44 @@ Filebot author's personal favorite. Pretty much 1x01, normalizing accents, and l
 
 ### Function Reference source
 
-`pad(length, padding = "0")`
+`pad(length, padding = "0")`  
 Pad strings or numbers with given characters ('0' by default).
 
-`match(pattern)`
+`match(pattern)`  
 Get a substring matching the given pattern or break.
 
-`matchAll(pattern)`
+`matchAll(pattern)`  
 Get a list of substrings matching the given pattern or break.
 
-`space(replacement)`
+`space(replacement)`  
 Replace all spaces (e.g. "Doctor Who" -> "Doctor_Who").
 
-`upperInitial()`
+`upperInitial()`  
 Upper-case all initials (e.g. "The Day a new Demon was born" -> "The Day A New Demon Was Born").
 
-`lowerTrail()`
+`lowerTrail()`  
 Lower-case all letters that are not initials (e.g. "Gundam SEED" -> "Gundam Seed").
 
-`acronym()`
+`acronym()`  
 Get acronym, i.e. first letter of each word. (e.g. "Deep Space 9" -> "DS9").
 
-`before(pattern)`
+`before(pattern)`  
 Get the substring before the given pattern or the original value.
 
-`after(pattern)`
+`after(pattern)`  
 Get the substring after the given pattern or the original value.
 
-`replaceAll(pattern, replacement = "")`
+`replaceAll(pattern, replacement = "")`  
 Replace or remove all occurrences of the pattern.
 
-`replaceTrailingBrackets(replacement = "")`
+`replaceTrailingBrackets(replacement = "")`  
 Replace trailing parenthesis including any leading whitespace (e.g. "The IT Crowd (UK)" -> "The IT Crowd").
 
-`replacePart(replacement = "")`
+`replacePart(replacement = "")`  
 Replace part identifier (e.g. "Today Is the Day (1)" -> "Today Is the Day, Part 1").
 
-`ascii()`
+`ascii()`  
 Convert Unicode to ASCII. (e.g. "Österreich" -> "Osterreich" or "カタカナ" -> "katakana").
 
-`transliterate(identifier)`
+`transliterate(identifier)`  
 Apply any ICU script transliteration. e.g. "中国".transliterate("han-latin") -> "zhōng guó". 
